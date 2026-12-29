@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: Motion e Paper Shaders</title>
+<meta name="robots" content="noindex">
+<style>
+/* SÓ DO EXEMPLO: não copie. */
+*{box-sizing:border-box;margin:0}
+body{font:18px/1.5 Georgia,serif;color:#2a201a;background:#f6f0e7}
+.palco{min-height:100vh;display:grid;align-content:center;gap:28px;padding:48px 24px}
+/* COPIE PARA A LUZ: a seção ganha a classe .com-luz e mantém a cor de fundo dela.
+   A .luz ocupa a SEÇÃO inteira. Se ela parar no meio do texto, aparece uma risca vertical. */
+.com-luz{position:relative;isolation:isolate;overflow:hidden}
+.luz{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.luz.acesa{opacity:1}
+@media (prefers-reduced-motion:reduce){.luz{transition:none}}
+/* COPIE PARA AS MOLAS: troque o transform pelo gesto do assunto.
+   --k vai de 0 a 1. Em repouso (0) a peça já está legível e completa. */
+.fios li{transform-origin:bottom;transform:scaleY(calc(.35 + .65 * var(--k,0)))}
+/* SÓ DO EXEMPLO: não copie. */
+h1{font-size:clamp(40px,8vw,84px);line-height:1;font-weight:400;max-width:9em}
+.fatos{color:#76522f}
+.fios{display:flex;gap:10px;height:120px;align-items:end;list-style:none;padding:0}
+.fios li{width:14px;height:100%;border-radius:7px;background:#76522f}
+.botao{justify-self:start;display:inline-block;padding:16px 26px;border-radius:12px;background:#2a201a;color:#fff;text-decoration:none}
+.botao:focus-visible{outline:3px solid #76522f;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<section class="palco com-luz" data-mola-grupo="90">
+  <div class="luz" aria-hidden="true" data-src="js/luz.js" data-cores="#e9dcc8,#f6f0e7,#fffdf8"></div>
+  <h1>Tecido feito no tear.</h1>
+  <p class="fatos">Os fios sobem perto do mouse e todos juntos no botão.</p>
+  <ul class="fios" aria-hidden="true">
+    <li data-mola-item></li><li data-mola-item></li><li data-mola-item></li><li data-mola-item></li>
+    <li data-mola-item></li><li data-mola-item></li><li data-mola-item></li><li data-mola-item></li>
+  </ul>
+  <a class="botao" href="#fim" data-mola-botao data-mola-tudo>Ver os tecidos</a>
+</section>
+<section id="fim" style="min-height:100vh;padding:48px 24px"><h2>Fim do exemplo</h2></section>
+</main>
+<script type="module" src="js/fundo.js"></script>
+<script type="module" src="js/movimento.js"></script>
+</body>
+</html>

@@ -350,7 +350,8 @@ a página precisar de estado de verdade (calculadora, quiz, checkout em etapas).
    Sem internet ele diz qual endereço não respondeu e não deixa arquivo pela metade.
 3b. **Padrão da v7 na construção** (cada item custou retrabalho): a animação de cada seção sai
    do repertório (`references/receitas-de-movimento.md`, com a página `references/receitas/demo.html`
-   para ver cada uma andando) ou declara `criação nova: <motivo>` no PLANO; o momento assinatura do plano
+   para ver cada uma andando) ou declara `criação nova: <motivo>` no PLANO.
+   Opcional, só quando a peça principal reage à pessoa ou o topo pede fundo vivo: Motion e Paper Shaders (`references/bibliotecas-de-movimento.md`). O momento assinatura do plano
    aparece nas seções que ele listou; cada seção tem esqueleto, celular e animação próprios
    (`references/ritmo-e-animacao.md`); assimetria pedida no plano leva `data-assimetrico="motivo"`
    no contêiner (o `gate-simetria.mjs` a trata como aviso); carrossel no celular é composição, com

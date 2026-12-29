@@ -136,6 +136,8 @@ references/
   plano.md                     the PLAN step, the PLANO.md template and what its gate checks
   ritmo-e-animacao.md          signature moment, section skeletons and the animation proof
   receitas-de-movimento.md     17 motion recipes extracted from the approved page (HTML, CSS, JS, no-JS and reduced-motion fallbacks)
+  bibliotecas-de-movimento.md  optional: Motion (springs) and Paper Shaders (living background), when to use them and the measured pitfalls
+  receitas/bibliotecas/        starter kit for the two libraries (pinned versions, contrast checker, example page)
   receitas/demo.html           one self-contained page that shows every recipe working (opens from disk or over HTTP)
   imagem.md                    real photo before illustration, repetition, sharpness, notice
   densidade-servico-local.md   the 7 copy items of a local-service page
