@@ -725,6 +725,24 @@ class RegressaoSemGateNaoFechaOCiclo(unittest.TestCase):
         code, texto = self.rodar([f"rodapé: coluna sozinha:medio:{absoluto}"])
         self.assertEqual(code, 0, texto)
 
+    def test_letra_de_unidade_do_windows_nao_vira_gravidade(self):
+        # CI do Windows (27/10/2026): o `:` de `C:\\` contava como separador e a gravidade lida era "c". Vale em qualquer sistema.
+        for caminho in (r"C:\Temp\página 1\prints\depois.png", "C:/Temp/página 1/prints/depois.png", r"d:\depois.png"):
+            for desc in ("coluna sozinha", "rodapé: coluna sozinha"):
+                lidos, erro = wave._ler_sem_gate([f"{desc}:médio:{caminho}"])
+                self.assertIsNone(erro, caminho)
+                self.assertEqual(lidos, [(desc, "medio", caminho)])
+
+    def test_caminho_do_windows_sem_gravidade_mostra_o_formato(self):
+        lidos, erro = wave._ler_sem_gate([r"coluna sozinha:C:\prints\depois.png"])
+        self.assertIsNone(lidos)
+        self.assertIn("o formato é", erro)
+
+    def test_caminho_do_windows_com_gravidade_errada_nomeia_a_gravidade(self):
+        lidos, erro = wave._ler_sem_gate([r"coluna sozinha:leve:C:\prints\depois.png"])
+        self.assertIsNone(lidos)
+        self.assertIn("gravidade 'leve' desconhecida", erro)
+
     def test_print_mais_velho_que_a_ultima_lente_nao_prova_o_conserto(self):
         self.preparar()
         nome = self.print_novo(quando=self.PRINT_ANTES)

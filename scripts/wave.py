@@ -721,19 +721,25 @@ def _classificar_triviais(d, triviais):
 #   3. não é achado crítico nem alto do auditor.
 # Declara-se com `--regressao-trivial-sem-gate "<descrição>:<medio|baixo>:<caminho-do-print>"`, uma vez por regressão, e conta dentro de --regressoes.
 EXTENSOES_DE_PRINT = (".png", ".jpg", ".jpeg", ".webp")
+CAMINHO_COM_UNIDADE = re.compile(r":\s*([A-Za-z]:[\\/][^:]*)$")  # ":C:\...\print.png" no fim da declaração
 EXEMPLO_SEM_GATE = '--regressao-trivial-sem-gate "coluna sozinha no celular:medio:prints/celular-depois.png"'
 
 
 def _ler_sem_gate(brutos):
-    """['coluna sozinha:medio:prints/x.png'] -> ([(descricao, gravidade, caminho)], erro). A descrição pode ter dois pontos: separa-se pelo fim."""
+    """['coluna sozinha:medio:prints/x.png'] -> ([(descricao, gravidade, caminho)], erro). A descrição pode ter dois pontos: separa-se pelo fim.
+    No Windows o caminho absoluto traz o próprio dois pontos (`C:\\...`): ele sai inteiro antes de separar o resto."""
     lidos = []
     for bruto in brutos or []:
-        partes = str(bruto).rsplit(":", 2)
+        texto = str(bruto)
+        unidade = CAMINHO_COM_UNIDADE.search(texto)
+        if unidade:
+            resto, caminho = texto[:unidade.start()], unidade.group(1)
+        else:
+            resto, _, caminho = texto.rpartition(":")
+        desc, sep, grav = resto.rpartition(":")
         formato = f"--regressao-trivial-sem-gate '{bruto}': o formato é <descrição>:<medio|baixo>:<caminho-do-print>. Exemplo: {EXEMPLO_SEM_GATE}."
-        if len(partes) != 3:
-            return None, formato
-        desc, grav, caminho = partes[0].strip(), _sem_acento(partes[1]), partes[2].strip()
-        if not desc or not caminho:
+        desc, grav, caminho = desc.strip(), _sem_acento(grav), caminho.strip()
+        if not sep or not desc or not caminho:
             return None, formato
         if grav not in GRAVIDADES_QUE_FECHAM + GRAVIDADES_TRIVIAIS:
             return None, (f"--regressao-trivial-sem-gate '{bruto}': gravidade '{grav}' desconhecida. Use médio ou baixo "
